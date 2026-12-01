@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All AI · Meus projetos com IA</title>
+  <link rel="stylesheet" href="assets/home.css" />
+</head>
+<body>
+  <header class="hero container">
+    <h1>All AI</h1>
+    <p>Meus projetos criados com inteligência artificial</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <nav class="tabs container" id="tabs"></nav>
+
+  <main class="container">
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <footer>Feito com IA 🤖</footer>
+
+  <script src="assets/projects.js"></script>
+  <script>
+    const ACTION_LABEL = { jogos: "▶ Jogar", apps: "Abrir app", ferramentas: "Abrir" };
+    const tabsEl = document.getElementById("tabs");
+    const gridEl = document.getElementById("grid");
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    const inCategory = (id) => id === "todos" ? PROJECTS : PROJECTS.filter((p) => p.category === id);
+    const unique = (key) => new Set(PROJECTS.flatMap((p) => p[key]));
+
+    document.getElementById("stats").innerHTML = `
+      <div class="stat"><b>${PROJECTS.length}</b>projetos</div>
+      <div class="stat"><b>${unique("ai").size}</b>IAs usadas</div>
+      <div class="stat"><b>${unique("stack").size}</b>tecnologias</div>`;
+
+    function renderTabs(active) {
+      tabsEl.innerHTML = CATEGORIES.map((c) => `
+        <button class="tab ${c.id === active ? "active" : ""}" data-id="${c.id}">
+          ${c.icon} ${esc(c.label)} <span class="count">${inCategory(c.id).length}</span>
+        </button>`).join("");
+    }
+
+    function chips(items, cls = "") {
+      return items.map((i) => `<span class="chip ${cls}">${esc(i)}</span>`).join("");
+    }
+
+    function renderGrid(active) {
+      const list = inCategory(active);
+      if (!list.length) {
+        gridEl.innerHTML = `<div class="empty"><div>🚧</div>Nenhum projeto aqui ainda. Em breve!</div>`;
+        return;
+      }
+      gridEl.innerHTML = list.map((p) => {
+        const cat = CATEGORIES.find((c) => c.id === p.category);
+        const [c1, c2] = p.color || ["#8b5cf6", "#22d3ee"];
+        return `
+        <article class="card">
+          <a class="thumb" href="${esc(p.url)}" style="background: linear-gradient(135deg, ${c1}, ${c2})">
+            <span class="badge">${cat ? cat.icon + " " + esc(cat.label) : ""}</span>${p.emoji || "🤖"}
+          </a>
+          <div class="body">
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.description)}</p>
+            <div class="meta">
+              <div class="meta-row"><span class="meta-label">Stack</span>${chips(p.stack)}</div>
+              <div class="meta-row"><span class="meta-label">IA</span>${chips(p.ai, "ai")}</div>
+            </div>
+          </div>
+          <div class="actions"><a class="btn" href="${esc(p.url)}">${ACTION_LABEL[p.category] || "Abrir"}</a></div>
+        </article>`;
+      }).join("");
+    }
+
+    function select(id) {
+      if (!CATEGORIES.some((c) => c.id === id)) id = "todos";
+      renderTabs(id);
+      renderGrid(id);
+      history.replaceState(null, "", id === "todos" ? location.pathname : "#" + id);
+    }
+
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (btn) select(btn.dataset.id);
+    });
+    select(location.hash.slice(1) || "todos");
+  </script>
+</body>
+</html>
