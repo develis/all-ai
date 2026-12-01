@@ -36,9 +36,9 @@
       <div class="stat"><b>${unique("ai").size}</b>IAs usadas</div>
       <div class="stat"><b>${unique("stack").size}</b>tecnologias</div>`;
 
-    function renderTabs(active) {
+    function renderTabs() {
       tabsEl.innerHTML = CATEGORIES.map((c) => `
-        <button class="tab ${c.id === active ? "active" : ""}" data-id="${c.id}">
+        <button class="tab" data-id="${c.id}">
           ${c.icon} ${esc(c.label)} <span class="count">${inCategory(c.id).length}</span>
         </button>`).join("");
     }
@@ -76,7 +76,7 @@
 
     function select(id) {
       if (!CATEGORIES.some((c) => c.id === id)) id = "todos";
-      renderTabs(id);
+      tabsEl.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.id === id));
       renderGrid(id);
       history.replaceState(null, "", id === "todos" ? location.pathname : "#" + id);
     }
@@ -85,6 +85,8 @@
       const btn = e.target.closest(".tab");
       if (btn) select(btn.dataset.id);
     });
+    window.addEventListener("hashchange", () => select(location.hash.slice(1)));
+    renderTabs();
     select(location.hash.slice(1) || "todos");
   </script>
 </body>
