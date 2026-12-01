@@ -31,10 +31,11 @@
     const inCategory = (id) => id === "todos" ? PROJECTS : PROJECTS.filter((p) => p.category === id);
     const unique = (key) => new Set(PROJECTS.flatMap((p) => p[key]));
 
-    document.getElementById("stats").innerHTML = `
-      <div class="stat"><b>${PROJECTS.length}</b>projetos</div>
-      <div class="stat"><b>${unique("ai").size}</b>IAs usadas</div>
-      <div class="stat"><b>${unique("stack").size}</b>tecnologias</div>`;
+    const stat = (n, one, many) => `<div class="stat"><b>${n}</b>${n === 1 ? one : many}</div>`;
+    document.getElementById("stats").innerHTML =
+      stat(PROJECTS.length, "projeto", "projetos") +
+      stat(unique("ai").size, "IA usada", "IAs usadas") +
+      stat(unique("stack").size, "tecnologia", "tecnologias");
 
     function renderTabs() {
       tabsEl.innerHTML = CATEGORIES.map((c) => `
