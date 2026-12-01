@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Rush 🍽️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hud">
+    <div class="hud-item">📅 Dia <span id="day">1</span></div>
+    <div class="hud-item">⏱️ <span id="time">90</span>s</div>
+    <div class="hud-item" title="Faturamento do dia / meta">🎯 R$ <span id="money">0</span> / <span id="goal">60</span></div>
+    <div class="hud-item" title="Dinheiro disponível para melhorias">🪙 Caixa R$ <span id="cash">0</span></div>
+    <div class="hud-item">⭐ <span id="lives">❤️❤️❤️</span></div>
+    <div class="hud-item combo" id="combo-box" title="Entregas seguidas sem erros aumentam o multiplicador">🔥 Combo <span id="combo">x1.0</span></div>
+    <div class="hud-item hand">🤲 Bandeja: <span id="hand"></span>
+      <button id="trash" title="Jogar fora o que está na bandeja">🗑️</button>
+    </div>
+    <button id="pause" class="hud-btn" title="Pausar (P ou Esc)">⏸️ Pausar</button>
+  </header>
+
+  <main id="restaurant">
+    <section id="dining">
+      <h2>Salão</h2>
+      <div id="tables"></div>
+    </section>
+
+    <section id="kitchen">
+      <h2>Cozinha</h2>
+      <div id="menu"></div>
+      <div id="stoves"></div>
+      <div id="missions-box">
+        <h3>📋 Missões do dia</h3>
+        <ul id="missions"></ul>
+      </div>
+      <p class="hint">1) Clique num prato do cardápio para cozinhar · 2) Clique no prato pronto para pegar · 3) Clique no cliente para entregar</p>
+    </section>
+
+    <div id="waiter">🧑‍🍳</div>
+    <div id="banner" class="banner hidden"></div>
+  </main>
+
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <h1 id="ov-title">🍽️ Restaurante Rush</h1>
+      <div id="ov-text">
+        <p>Os clientes chegam com fome e pouca paciência!</p>
+        <ul>
+          <li>Clique em um prato do <b>cardápio</b> para começar a cozinhar.</li>
+          <li>Quando ficar pronto, clique no fogão para colocar na <b>bandeja</b> (máx. 3 itens).</li>
+          <li>Clique no <b>cliente</b> para entregar o pedido dele.</li>
+          <li>Entregas rápidas rendem <b>gorjetas</b>. Se a paciência acabar, você perde um ❤️.</li>
+          <li>Alcance a <b>meta de dinheiro</b> antes do fim do dia!</li>
+          <li>Gaste o dinheiro do <b>caixa</b> com melhorias na 🛒 loja (entre os dias ou na pausa).</li>
+          <li>Pause a qualquer momento com <b>P</b>, <b>Esc</b> ou o botão ⏸️.</li>
+          <li>Faça <b>combos</b>, cumpra <b>missões</b> e cuidado: pratos prontos <b>queimam</b>!</li>
+        </ul>
+        <div id="start-ranking"></div>
+      </div>
+      <div class="ov-actions">
+        <button id="ov-btn2" class="secondary hidden"></button>
+        <button id="ov-btn">Começar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
